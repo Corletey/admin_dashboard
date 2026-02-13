@@ -14,7 +14,7 @@ export function useApi() {
   const config = useRuntimeConfig()
   const token = useCookie('auth-token')
 
-  const headers = computed(() => {
+  const headers = computed<Record<string, string>>(() => {
     const h: Record<string, string> = {}
     if (token.value) {
       h.Authorization = `Bearer ${token.value}`
@@ -33,7 +33,7 @@ export function useApi() {
     })
   }
 
-  async function post<T = unknown>(endpoint: string, body?: unknown) {
+  async function post<T = unknown>(endpoint: string, body?: Record<string, any>) {
     return $fetch<T>(endpoint, {
       baseURL,
       method: 'POST',
@@ -42,7 +42,7 @@ export function useApi() {
     })
   }
 
-  async function put<T = unknown>(endpoint: string, body?: unknown) {
+  async function put<T = unknown>(endpoint: string, body?: Record<string, any>) {
     return $fetch<T>(endpoint, {
       baseURL,
       method: 'PUT',
