@@ -1,8 +1,8 @@
 /**
  * API Endpoints
  *
- * Central registry — when the backend dev gives you an endpoint,
- * add it here so every composable/page references it by name.
+ * Central registry — for backend dev endpoints,
+ * added here so every composable/page references it by name.
  */
 
 export const API = {
@@ -22,6 +22,6 @@ export const API = {
     DELETE: (id: string) => `/users/${id}`,
   },
 
-  // Add more as the backend team provides them:
+  // Will add more as the backend team provides them:
   // REPORTS: { LIST: '/reports', DETAIL: (id: string) => `/reports/${id}` },
 } as const

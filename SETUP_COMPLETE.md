@@ -2,7 +2,7 @@
 
 ## ✅ Project Structure
 
-Your frontend project is now fully set up with scalable, secure architecture following best practices:
+The frontend project is fully set up with a scalable, secure architecture following best practices:
 
 ```
 admin/

@@ -11,7 +11,6 @@
 
 /* ── Reusable component classes ──────────────────── */
 @layer components {
-  /* Form inputs — consistent styling across the app */
   .form-input {
     @apply w-full px-4 py-2.5 border border-gray-300 rounded-lg
            text-sm placeholder-gray-400
@@ -23,8 +22,82 @@
     @apply block text-sm font-medium text-gray-700 mb-1.5;
   }
 
-  /* Page heading */
   .page-title {
     @apply text-2xl font-bold text-aau-navy;
   }
+}
+
+/* ── Floating label input ────────────────────────── */
+.float-group {
+  position: relative;
+}
+
+.float-input {
+  @apply w-full rounded-lg border border-gray-300 bg-white
+         px-4 pt-5 pb-2 text-sm text-gray-900 outline-none
+         transition-all duration-200;
+}
+
+.float-input:focus {
+  @apply border-aau-blue shadow-[0_0_0_3px_rgba(8,152,236,0.12)];
+}
+
+.float-input.has-error {
+  @apply border-red-400 shadow-[0_0_0_3px_rgba(239,68,68,0.1)];
+}
+
+.float-label {
+  @apply pointer-events-none absolute left-4 top-1/2 -translate-y-1/2
+         text-sm text-gray-400 transition-all duration-200 origin-left;
+}
+
+/* Move label up when input is focused or has a value */
+.float-input:focus ~ .float-label,
+.float-input:not(:placeholder-shown) ~ .float-label {
+  @apply top-2.5 translate-y-0 text-xs font-medium;
+}
+
+.float-input:focus ~ .float-label {
+  @apply text-aau-blue;
+}
+
+.float-input.has-error ~ .float-label {
+  @apply text-red-400;
+}
+
+/* ── Keyframe animations ─────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-6px); }
+  80%      { transform: translateX(6px); }
+}
+
+.anim-fade-in {
+  animation: fade-in 0.6s ease-out both;
+}
+
+.anim-slide-in {
+  animation: slide-in-right 0.5s ease-out 0.15s both;
+}
+
+.anim-shake {
+  animation: shake 0.35s ease-in-out;
 }

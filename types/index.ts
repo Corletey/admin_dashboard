@@ -31,7 +31,7 @@ export interface User {
   id: string
   email: string
   name: string
-  role: 'admin' | 'user' | 'moderator'
+  role: 'admin' | 'user' | 'moderator' //edit later (confirm)
   avatar?: string
   createdAt: string
   updatedAt: string

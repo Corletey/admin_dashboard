@@ -13,12 +13,14 @@ export default {
     extend: {
       colors: {
         aau: {
-          navy: '#272b58',      // Primary
-          gold: '#d4af37',      // Secondary
+          navy: '#272b58',
+          gold: '#d4af37',
+          blue: '#0898ec',
           'navy-light': '#3d4273',
           'navy-dark': '#1a1d3a',
           'gold-light': '#e5c158',
-          'gold-dark': '#b8941e'
+          'gold-dark': '#b8941e',
+          'blue-light': '#e9f5fc',
         }
       },
       fontFamily: {
