@@ -72,7 +72,10 @@
         <div class="flex-1" />
 
         <!-- Right side actions -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-4">
+          <!-- Language Selector -->
+          <LanguageSelector />
+
           <button
             class="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
             title="Notifications"
