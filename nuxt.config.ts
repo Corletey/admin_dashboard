@@ -3,6 +3,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
+  // SPA mode — no SSR, generates a single index.html.
+  // Required for GitHub Pages (static host, no Node server).
+  ssr: false,
+
   // Global CSS
   css: ['~/assets/css/main.css'],
 
@@ -38,6 +42,10 @@ export default defineNuxtConfig({
 
   // HTML head defaults
   app: {
+    // baseURL is set to /admin_dashboard/ when deploying to GitHub Pages.
+    // Locally it stays '/' (default). The CI workflow sets this env var.
+    baseURL: process.env.NUXT_APP_BASE_URL || '/',
+
     head: {
       title: 'AAU Admin Dashboard',
       meta: [

@@ -43,7 +43,8 @@
 }
 
 .float-input.has-error {
-  @apply border-red-400 shadow-[0_0_0_3px_rgba(239,68,68,0.1)];
+  @apply border-red-400 shadow-[0_0_0_3px_rgba(239,68,68,0.08)];
+  animation: field-pulse 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .float-label {
@@ -63,6 +64,12 @@
 
 .float-input.has-error ~ .float-label {
   @apply text-red-400;
+}
+
+/* Error message that slides in */
+.field-error-msg {
+  @apply text-xs text-red-500 mt-1 flex items-center gap-1;
+  animation: error-slide-in 0.28s cubic-bezier(0.4, 0, 0.2, 1) both;
 }
 
 /* ── Keyframe animations ─────────────────────────── */
@@ -90,6 +97,33 @@
   80%      { transform: translateX(6px); }
 }
 
+/* Subtle pulse-in for error fields (replaces shake) */
+@keyframes field-pulse {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.012); }
+  60%  { transform: scale(0.996); }
+  100% { transform: scale(1); }
+}
+
+/* Error message slides up from below */
+@keyframes error-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* OTP digit input boxes */
+@keyframes otp-bounce {
+  0%, 100% { transform: scale(1); }
+  40%      { transform: scale(1.1); }
+  70%      { transform: scale(0.95); }
+}
+
 .anim-fade-in {
   animation: fade-in 0.6s ease-out both;
 }
@@ -100,4 +134,27 @@
 
 .anim-shake {
   animation: shake 0.35s ease-in-out;
+}
+
+/* ── Auth page morph transition ──────────────────── */
+/* Applied via <Transition name="auth-morph"> in auth layout */
+.auth-morph-enter-active {
+  transition:
+    opacity 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.auth-morph-leave-active {
+  transition:
+    opacity 0.2s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 1, 1);
+  position: absolute;
+  width: 100%;
+}
+.auth-morph-enter-from {
+  opacity: 0;
+  transform: scale(0.97) translateY(14px);
+}
+.auth-morph-leave-to {
+  opacity: 0;
+  transform: scale(0.98) translateY(-10px);
 }
